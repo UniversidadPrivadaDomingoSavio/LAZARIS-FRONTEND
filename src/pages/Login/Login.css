@@ -1,0 +1,44 @@
+/* Decoración del panel oscuro. El formulario utiliza las clases de Tailwind. */
+.login-grid {
+  position: absolute;
+  width: 364px;
+  height: 312px;
+  pointer-events: none;
+  background-image:
+    linear-gradient(to right, rgb(255 255 255 / 6%) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(255 255 255 / 6%) 1px, transparent 1px);
+  background-size: 52px 52px;
+  mask-image: linear-gradient(225deg, black, transparent 80%);
+}
+
+.login-grid::after {
+  content: "";
+  position: absolute;
+  top: 52px;
+  right: 52px;
+  width: 52px;
+  height: 52px;
+  background: rgb(255 255 255 / 5%);
+  box-shadow: -104px 52px 0 rgb(255 255 255 / 4%);
+}
+
+.login-grid-top {
+  top: 0;
+  right: 0;
+}
+
+.login-grid-bottom {
+  bottom: 0;
+  left: 0;
+  transform: rotate(180deg);
+}
+
+/* Ajustes de la alerta a la identidad del formulario. */
+.swal2-popup.alerta-login {
+  border-radius: 1.25rem;
+  font-family: inherit;
+  color: #1e1e24;
+}
+.alerta-login .swal2-loader {
+  border-color: #1e1e24 transparent;
+}
