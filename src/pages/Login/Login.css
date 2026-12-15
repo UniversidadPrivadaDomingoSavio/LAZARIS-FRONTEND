@@ -1,0 +1,45 @@
+/* El mismo motivo en ambos paneles, con contraste adaptado al fondo. */
+.login-marca {
+  --linea: rgb(212 227 255 / 22%);
+  --cuadro: rgb(174 201 255 / 21%);
+}
+.login-acceso {
+  --linea: rgb(48 96 175 / 13%);
+  --cuadro: rgb(36 104 223 / 9%);
+}
+.login-grid {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 468px;
+  height: 364px;
+  pointer-events: none;
+  background-image:
+    linear-gradient(to left, var(--linea) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--linea) 1px, transparent 1px);
+  background-size: 52px 52px;
+  mask-image: linear-gradient(225deg, black 7%, transparent 78%);
+}
+.login-grid::after {
+  content: "";
+  position: absolute;
+  top: 52px;
+  right: 52px;
+  width: 52px;
+  height: 52px;
+  background: var(--cuadro);
+  box-shadow:
+    -104px 52px var(--cuadro),
+    -156px -52px var(--cuadro),
+    52px 104px var(--cuadro),
+    -52px 156px var(--cuadro),
+    -260px 52px var(--cuadro);
+}
+.login-grid-inferior {
+  inset: auto auto 0 0;
+  transform: rotate(180deg);
+}
+.login-acceso input[type="password"]::-ms-reveal,
+.login-acceso input[type="password"]::-ms-clear {
+  display: none;
+}

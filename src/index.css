@@ -1,0 +1,37 @@
+@import "tailwindcss";
+@import "./components/instrumentos/compartidos/instrumentos.css";
+
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  src: url("./assets/fonts/PlusJakartaSans.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
+}
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-sans--font-feature-settings: "ss03" 1;
+}
+
+:root {
+  --azul-panel: linear-gradient(108deg, #146bff, #1049a5);
+  font-family: var(--font-sans);
+  font-feature-settings: var(--font-sans--font-feature-settings);
+  -webkit-font-smoothing: antialiased;
+}
+
+button:not(:disabled) {
+  cursor: pointer;
+}
+
+/* Apariencia común de los avisos del sistema, incluido el login. */
+.swal2-popup.alerta-login {
+  border-radius: 1.25rem;
+  font-family: inherit;
+  color: #1e1e24;
+}
+
+.alerta-login .swal2-loader {
+  border-color: #1e1e24 transparent;
+}

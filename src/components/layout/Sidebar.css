@@ -1,0 +1,312 @@
+/* En escritorio la barra deja espacio para las etiquetas solo mientras se usa. */
+.menu-principal,
+.menu-secundario {
+  --movimiento: 360ms cubic-bezier(0.22, 0.78, 0.22, 1);
+  position: sticky;
+  top: 12px;
+  height: calc(100dvh - 24px);
+  flex: none;
+  margin-block: 12px;
+  z-index: 40;
+}
+.menu-principal {
+  z-index: 41;
+  display: flex;
+  flex-direction: column;
+  margin-left: 12px;
+  width: 72px;
+  border-radius: 32px;
+  gap: 9px;
+  padding: 16px 14px;
+  overflow: hidden auto;
+  scrollbar-width: none;
+  background: #1e1e24;
+  box-shadow: 0 14px 30px -17px #11132247;
+  transition:
+    width var(--movimiento),
+    box-shadow var(--movimiento);
+}
+.menu-boton {
+  position: relative;
+  display: flex;
+  align-items: center;
+  flex: none;
+  height: 44px;
+  border-radius: 22px;
+  color: #a9acba;
+  transition:
+    color 0.2s,
+    background-color 0.25s,
+    border-radius var(--movimiento);
+}
+.menu-boton svg {
+  flex: none;
+  margin-inline: 11.5px;
+  transition: transform var(--movimiento);
+}
+.menu-boton:hover svg {
+  transform: scale(1.09);
+}
+.menu-boton:hover,
+.menu-boton:focus-visible {
+  color: white;
+  background: #2b2c35;
+}
+.menu-boton[aria-pressed="true"] {
+  background: #364153;
+  color: white;
+}
+.menu-boton.menu-inicio {
+  background: white;
+  color: #1e1e24;
+  border-radius: 15px;
+}
+.menu-inicio svg {
+  margin-inline: 11px;
+}
+.menu-boton:last-child {
+  margin-top: auto;
+}
+.menu-texto {
+  position: absolute;
+  left: 48px;
+  font-size: 13.5px;
+  font-weight: 600;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translateX(-6px);
+  pointer-events: none;
+  transition:
+    opacity 0.12s,
+    transform var(--movimiento);
+}
+.menu-contador {
+  position: absolute;
+  top: -4px;
+  right: -5px;
+  padding: 2px 6px 3px;
+  border-radius: 20px;
+  background: white;
+  color: #1e1e24;
+  font-size: 10px;
+  font-weight: 800;
+  line-height: 1.2;
+  transition:
+    top var(--movimiento),
+    right var(--movimiento);
+}
+@media (min-width: 768px) {
+  .menu-principal:has(:focus-visible) {
+    --expandir: 1;
+  }
+  @media (hover: hover) {
+    .menu-principal:hover {
+      --expandir: 1;
+    }
+  }
+  .menu-principal {
+    --extra: calc(170px * var(--expandir, 0));
+    width: calc(72px + var(--extra));
+  }
+  .menu-principal:is(:hover, :has(:focus-visible)) {
+    .menu-boton {
+      border-radius: 14px;
+    }
+    .menu-texto {
+      opacity: var(--expandir, 0);
+      transform: none;
+      transition:
+        opacity 0.21s 0.07s,
+        transform 0.3s cubic-bezier(0.22, 0.78, 0.22, 1) 0.055s;
+    }
+    .menu-contador {
+      top: calc(-4px + 17px * var(--expandir, 0));
+      right: calc(-5px + 17px * var(--expandir, 0));
+    }
+  }
+}
+
+.menu-secundario {
+  --ancho-panel: clamp(225px, 18.7vw, 258px);
+  width: calc(var(--ancho-panel) + 12px);
+  overflow: hidden;
+  transition:
+    width var(--movimiento),
+    opacity 0.22s,
+    visibility 0.36s,
+    transform var(--movimiento);
+}
+.menu-panel {
+  height: 100%;
+  width: var(--ancho-panel);
+  margin-left: 12px;
+  border: 1px solid #eaedf2;
+  border-radius: 30px;
+  padding: 20px 14px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  background: white;
+  transition: transform var(--movimiento);
+}
+.menu-secundario[data-abierto="false"] {
+  width: 0;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+.menu-secundario[data-abierto="false"] .menu-panel {
+  transform: translateX(-32px);
+}
+.menu-opciones {
+  position: relative;
+  display: grid;
+  gap: 5px;
+  isolation: isolate;
+}
+.menu-opciones::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  inset-inline: 0;
+  z-index: -1;
+  height: var(--alto, 46px);
+  transform: translateY(var(--posicion, 0));
+  border-radius: 15px;
+  background: var(--azul-panel);
+  box-shadow: 0 5px 11px -5px #125dd86e;
+  opacity: 0;
+  transition:
+    transform var(--movimiento),
+    height 0.3s,
+    opacity 0.16s;
+}
+.menu-opciones:has([aria-current])::before {
+  opacity: 1;
+}
+.menu-opcion {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-height: 46px;
+  border-radius: 15px;
+  padding: 10px 13px;
+  text-align: left;
+  font-size: 14px;
+  font-weight: 550;
+  letter-spacing: -0.018em;
+  color: #526176;
+  transition:
+    color 0.24s,
+    background-color 0.22s;
+}
+.menu-opcion svg {
+  flex: none;
+  color: #7b879a;
+  transition:
+    transform var(--movimiento),
+    color 0.25s;
+}
+.menu-opcion:hover {
+  background: #eff5ff;
+  color: #155cbe;
+}
+.menu-opcion:hover svg {
+  transform: translateX(2px);
+}
+.menu-opcion[aria-current] {
+  color: white;
+  font-weight: 650;
+  background: transparent;
+}
+.menu-opcion:is(:hover, [aria-current]) svg {
+  color: inherit;
+}
+
+@media (min-width: 768px) and (max-width: 1179px) {
+  .menu-secundario {
+    --ancho-panel: 214px;
+  }
+  .menu-panel {
+    padding-inline: 10px;
+  }
+  .menu-opcion {
+    font-size: 13px;
+    gap: 8px;
+    padding-inline: 10px;
+  }
+}
+/* En tablet la expansión se superpone al contenido para conservar su ancho. */
+@media (min-width: 768px) and (max-width: 1020px) {
+  .menu-principal {
+    margin-right: calc(-1 * var(--extra));
+    transition:
+      width var(--movimiento),
+      margin-right var(--movimiento);
+  }
+  .menu-secundario {
+    --ancho-panel: 201px;
+  }
+  .menu-principal:has(:focus-visible) ~ .menu-secundario {
+    transform: translateX(170px);
+  }
+  @media (hover: hover) {
+    .menu-principal:hover ~ .menu-secundario {
+      transform: translateX(170px);
+    }
+  }
+}
+@media (max-width: 767px) {
+  .menu-principal,
+  .menu-secundario {
+    position: fixed;
+    top: auto;
+    inset-inline: 12px;
+    margin: 0;
+    width: auto;
+    height: auto;
+  }
+  .menu-principal {
+    bottom: calc(12px + env(safe-area-inset-bottom));
+    height: 64px;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-around;
+    gap: 0;
+    padding: 0 12px;
+    overflow: visible;
+    box-shadow: 0 7px 20px #151b3033;
+  }
+  .menu-boton:last-child {
+    margin-top: 0;
+  }
+  .menu-texto {
+    display: none;
+  }
+  .menu-secundario {
+    bottom: calc(88px + env(safe-area-inset-bottom));
+    border-radius: 24px;
+  }
+  .menu-panel {
+    margin: 0;
+    width: 100%;
+    height: auto;
+    max-height: calc(100dvh - 112px);
+    padding: 14px;
+    border-radius: 24px;
+  }
+  .menu-secundario[data-abierto="false"] {
+    width: auto;
+  }
+  .menu-secundario[data-abierto="false"] .menu-panel {
+    transform: translateY(18px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .menu-principal,
+  .menu-principal *,
+  .menu-secundario,
+  .menu-secundario *,
+  .menu-opciones::before {
+    transition: none !important;
+  }
+}
