@@ -1,5 +1,4 @@
 import type { Usuario } from "../auth/sesion";
-import logoApp from "../assets/images/logo-app.svg";
 
 interface InicioProps {
   usuario: Usuario;
@@ -7,16 +6,9 @@ interface InicioProps {
 
 export default function Inicio({ usuario }: InicioProps) {
   return (
-    <section aria-labelledby="titulo-inicio" className="mx-auto w-full max-w-5xl">
-      <div className="rounded-3xl bg-[#1e1e24] px-6 py-10 text-white sm:px-10 sm:py-14">
-        <div className="mb-8 flex items-center gap-3">
-          <span className="grid h-10 w-10 place-items-center rounded-xl bg-white">
-            <img src={logoApp} alt="" className="h-6 w-6" />
-          </span>
-
-          <span className="text-sm font-semibold tracking-widest">LAZARIS</span>
-        </div>
-
+    <section aria-labelledby="titulo-inicio" className="w-full">
+      <div className="marca-oscura relative isolate overflow-hidden rounded-3xl bg-[#1e1e24] px-6 py-10 text-white sm:px-10 sm:py-14">
+        <div aria-hidden="true" className="cuadricula-marca opacity-60" />
         <h1
           id="titulo-inicio"
           className="break-words text-3xl font-semibold tracking-tight sm:text-4xl"

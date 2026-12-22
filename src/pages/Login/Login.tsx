@@ -2,7 +2,8 @@ import { useRef, useState } from "react";
 import type { FormEvent } from "react";
 import { Eye, EyeOff, LogIn, Mail, LoaderCircle } from "lucide-react";
 import { iniciarSesion } from "../../auth/sesion";
-import logoApp from "../../assets/images/logo-app.svg";
+import logoVertical from "../../assets/images/logo_nombre_vertical.webp";
+import logoVerticalBlanco from "../../assets/images/logo_nombre_vertical_blanco.png";
 import type { Usuario } from "../../auth/sesion";
 import { alerta, mostrarEspera } from "../../components/ui/alertas";
 
@@ -68,41 +69,32 @@ export default function Login({ onIngreso }: LoginProps) {
   }
 
   return (
-    <main className="grid min-h-dvh bg-[#f2f4f7] text-slate-800 lg:grid-cols-2">
-      <aside className="login-marca relative hidden items-center justify-center overflow-hidden bg-[#1e1e24] px-10 lg:flex">
-        <div aria-hidden="true" className="login-grid" />
-        <div aria-hidden="true" className="login-grid login-grid-inferior" />
-        <div className="relative w-full max-w-md text-center">
-          <div className="flex items-center justify-center gap-4">
-            <span className="grid size-16 place-items-center rounded-2xl bg-white">
-              <img src={logoApp} alt="" className="size-10" />
-            </span>
-            <h2 className="text-[40px] font-bold tracking-tight text-white">
-              LAZARIS
-            </h2>
-          </div>
-          <p className="mt-7 text-xl font-semibold text-white">
-            Evaluación académica
-          </p>
-          <p className="mx-auto mt-3 max-w-xs text-sm leading-6 text-slate-300">
-            Diseña modelos, organiza evaluaciones y consulta resultados en un
-            solo lugar.
-          </p>
-        </div>
+    <main className="relative isolate grid min-h-dvh content-center overflow-hidden bg-[#f2f4f7] px-4 py-6 text-slate-800 sm:px-8 lg:grid-cols-2 lg:content-stretch lg:p-0">
+      <aside className="marca-oscura relative isolate mb-6 flex flex-col items-center justify-center overflow-hidden text-center lg:mb-0 lg:bg-[#1e1e24] lg:px-10">
+        <div aria-hidden="true" className="cuadricula-marca hidden lg:block" />
+        <div aria-hidden="true" className="cuadricula-marca cuadricula-marca-inferior hidden lg:block" />
+        <picture className="login-logotipo">
+          <source media="(min-width: 64rem)" srcSet={logoVerticalBlanco} />
+          <img src={logoVertical} width={1024} height={1024} alt="Lazaris" />
+        </picture>
+        <p className="mt-7 hidden text-xl font-semibold text-white lg:block">
+          Evaluación académica
+        </p>
+        <p className="mt-3 hidden max-w-xs text-sm leading-6 text-slate-300 lg:block">
+          Diseña modelos, organiza evaluaciones y consulta resultados en un
+          solo lugar.
+        </p>
       </aside>
 
       <section
         aria-labelledby="titulo-login"
-        className="login-acceso relative isolate flex flex-col items-center justify-center overflow-hidden px-4 py-9 sm:px-8"
+        className="login-acceso flex flex-col items-center justify-center lg:relative lg:isolate lg:overflow-hidden lg:px-8 lg:py-9"
       >
-        <div aria-hidden="true" className="login-grid" />
-        <div aria-hidden="true" className="login-grid login-grid-inferior" />
-        <div className="relative mb-6 flex items-center gap-2.5 text-xl font-extrabold tracking-tight text-[#1e1e24] lg:hidden">
-          <img src={logoApp} alt="" className="size-7" /> LAZARIS
-        </div>
+        <div aria-hidden="true" className="cuadricula-marca" />
+        <div aria-hidden="true" className="cuadricula-marca cuadricula-marca-inferior" />
         <div className="relative w-full max-w-md rounded-3xl border border-white bg-white px-5 py-8 shadow-[0_18px_55px_-15px_rgba(18,42,83,0.18),0_2px_6px_rgba(18,42,83,0.04)] sm:p-10">
           <div className="mb-8 text-center">
-            <span className="mx-auto mb-4 grid size-16 place-items-center rounded-full bg-blue-50 text-[#145fcc]">
+            <span className="mx-auto mb-4 hidden size-16 place-items-center rounded-full bg-blue-50 text-[#145fcc] lg:grid">
               <LogIn aria-hidden size={28} strokeWidth={2} />
             </span>
             <h1

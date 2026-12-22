@@ -57,12 +57,15 @@
   color: white;
 }
 .menu-boton.menu-inicio {
-  background: white;
-  color: #1e1e24;
+  color: white;
   border-radius: 15px;
 }
-.menu-inicio svg {
-  margin-inline: 11px;
+.menu-inicio img {
+  flex: none;
+  transition: transform var(--movimiento);
+}
+.menu-inicio:is(:hover, :focus-visible) img {
+  transform: scale(1.06);
 }
 .menu-boton:last-child {
   margin-top: auto;

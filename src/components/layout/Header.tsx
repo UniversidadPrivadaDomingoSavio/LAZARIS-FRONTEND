@@ -1,8 +1,10 @@
 import { useEffect, useRef, useState } from "react";
+import { Link } from "react-router";
 import { Bell, ChevronDown, LogOut, Mail, Search, X } from "lucide-react";
 
 import Swal from "sweetalert2";
 
+import logoHorizontal from "../../assets/images/logo_nombre_horizontal.webp";
 import { resolverSalida } from "../modelos/temporal";
 import { cerrarSesion } from "../../auth/sesion";
 import type { Usuario } from "../../auth/sesion";
@@ -129,21 +131,34 @@ export default function Header({
   }, [perfilAbierto]);
 
   return (
-    <header className="sticky top-0 z-20 mx-auto flex h-[76px] w-full max-w-[1180px] shrink-0 items-center justify-between gap-3 bg-[#f2f4f7]/90 backdrop-blur-md md:h-[93px]">
-      <div className="relative w-full min-w-0 max-w-[310px]">
+    <header className="cabecera-lazaris sticky top-0 z-20 mx-auto flex h-[76px] w-full max-w-[1180px] shrink-0 items-center gap-2 bg-[#f2f4f7]/90 backdrop-blur-md sm:gap-3 md:h-[93px]">
+      <Link
+        to="/inicio"
+        aria-label="Lazaris, ir a Inicio"
+        className="cabecera-marca -ml-2 flex-none rounded-xl focus-visible:outline-2 focus-visible:outline-blue-600 md:-ml-2.5"
+      >
+        <img
+          src={logoHorizontal}
+          alt="Lazaris"
+          width={1344}
+          height={756}
+          className="h-auto w-[116px] md:w-[142px]"
+        />
+      </Link>
+      <div className="cabecera-buscar relative ml-auto w-full min-w-0 max-w-[310px]">
         <Search
           size={18}
           aria-hidden="true"
-          className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400"
+          className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-gray-400"
         />
 
         <input
           key={buscarModelos ? "modelos" : "general"}
-          type={buscarModelos ? "search" : "text"}
+          type="search"
           aria-label={buscarModelos ? "Buscar modelos" : "Buscar"}
           placeholder={buscarModelos ? "Buscar modelos…" : "Buscar…"}
           onChange={(e) => buscarModelos?.(e.target.value)}
-          className="h-11 w-full rounded-full border border-slate-200/70 bg-white pl-11 pr-3 text-sm shadow-xs outline-none transition-shadow focus:ring-2 focus:ring-blue-200"
+          className="h-11 w-full rounded-full border border-slate-200/70 bg-white pl-11 pr-3 text-base shadow-xs outline-none transition-shadow focus:ring-2 focus:ring-blue-200 md:text-sm"
         />
       </div>
 

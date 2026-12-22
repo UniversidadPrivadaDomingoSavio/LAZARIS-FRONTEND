@@ -217,6 +217,10 @@
 :where(.mod-eval) .led {
   background: #e5a139;
 }
+/* Al ocultarse columnas, el mensaje vacío sigue ocupando todo el ancho. */
+:where(.mod-eval) .model-table:has(td.blank-table) {
+  table-layout: auto;
+}
 :where(.mod-eval) .model-table td.blank-table {
   color: var(--muted);
   height: 120px;

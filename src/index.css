@@ -25,6 +25,74 @@ button:not(:disabled) {
   cursor: pointer;
 }
 
+/* El mismo motivo en ambos paneles, con contraste adaptado al fondo. */
+.marca-oscura {
+  --linea: rgb(212 227 255 / 22%);
+  --cuadro: rgb(174 201 255 / 21%);
+}
+.cuadricula-marca {
+  position: absolute;
+  z-index: -1;
+  top: 0;
+  right: 0;
+  width: 468px;
+  height: 364px;
+  pointer-events: none;
+  background-image:
+    linear-gradient(to left, var(--linea) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--linea) 1px, transparent 1px);
+  background-size: 52px 52px;
+  mask-image: linear-gradient(225deg, black 7%, transparent 78%);
+}
+.cuadricula-marca::after {
+  content: "";
+  position: absolute;
+  top: 52px;
+  right: 52px;
+  width: 52px;
+  height: 52px;
+  background: var(--cuadro);
+  box-shadow:
+    -104px 52px var(--cuadro),
+    -156px -52px var(--cuadro),
+    52px 104px var(--cuadro),
+    -52px 156px var(--cuadro),
+    -260px 52px var(--cuadro);
+}
+.cuadricula-marca-inferior {
+  inset: auto auto 0 0;
+  transform: rotate(180deg);
+}
+
+/* El espacio disponible también depende de los dos paneles de navegación. */
+.cabecera-lazaris {
+  container: cabecera / inline-size;
+}
+
+@container cabecera (max-width: 480px) {
+  .cabecera-marca:has(+ .cabecera-buscar input:is(:focus, :not(:placeholder-shown))) {
+    display: none;
+  }
+
+  .cabecera-buscar:has(input:placeholder-shown:not(:focus)) {
+    width: 44px;
+  }
+
+  .cabecera-buscar:has(input:placeholder-shown:not(:focus)) svg {
+    left: 13px;
+    color: #6b7280;
+  }
+
+  .cabecera-buscar input:placeholder-shown:not(:focus) {
+    padding: 0;
+    cursor: pointer;
+  }
+
+  .cabecera-buscar input:not(:focus)::placeholder {
+    color: transparent;
+  }
+}
+
 /* Apariencia común de los avisos del sistema, incluido el login. */
 .swal2-popup.alerta-login {
   border-radius: 1.25rem;

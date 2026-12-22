@@ -1,7 +1,8 @@
 import { useEffect, useLayoutEffect, useRef } from "react";
 import type { Dispatch } from "react";
-import { LayoutGrid, X } from "lucide-react";
+import { X } from "lucide-react";
 import { Link, useNavigate } from "react-router";
+import escudoBlanco from "../../assets/images/logo_solo_blanco.png";
 import { navigation } from "../../data/navigation";
 import type { SliderbarState, SliderbarActions } from "../../hooks/useLayout";
 import "./Sidebar.css";
@@ -63,10 +64,11 @@ export default function Sidebar({ state, dispatch }: SideBarProps) {
         <Link
           to="/inicio"
           aria-label="Inicio"
+          title="Inicio"
           className="menu-boton menu-inicio"
           onClick={cerrar}
         >
-          <LayoutGrid aria-hidden size={22} strokeWidth={2.4} />
+          <img src={escudoBlanco} width={44} height={44} alt="" />
           <span className="menu-texto">Inicio</span>
         </Link>
         <div className="mx-1.5 mt-2 mb-[9px] hidden h-px shrink-0 bg-[#3a3c47] md:block" />
