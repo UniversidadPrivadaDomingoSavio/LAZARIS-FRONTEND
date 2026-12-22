@@ -73,7 +73,7 @@ export const navigation: NavItem[] = [
     label: "Modelos de evaluación",
     icon: Package,
     children: [
-      { id: "Modelos", label: "Modelos", icon: Layers3 },
+      { id: "Modelos", label: "Modelos", icon: Layers3, path: "/modelos" },
       {
         id: "Instancias de Evaluación",
         label: "Instancias de evaluación",

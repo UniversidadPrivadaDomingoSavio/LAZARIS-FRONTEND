@@ -3,12 +3,14 @@ import { Bell, ChevronDown, LogOut, Mail, Search, X } from "lucide-react";
 
 import Swal from "sweetalert2";
 
+import { resolverSalida } from "../modelos/temporal";
 import { cerrarSesion } from "../../auth/sesion";
 import type { Usuario } from "../../auth/sesion";
 
 interface HeaderProps {
   usuario: Usuario;
   onSalida: () => void;
+  buscarModelos?: (texto: string) => void;
 }
 
 const alertaLogout = Swal.mixin({
@@ -19,7 +21,11 @@ const alertaLogout = Swal.mixin({
   },
 });
 
-export default function Header({ usuario, onSalida }: HeaderProps) {
+export default function Header({
+  usuario,
+  onSalida,
+  buscarModelos,
+}: HeaderProps) {
   const [perfilAbierto, setPerfilAbierto] = useState(false);
   const [cerrandoSesion, setCerrandoSesion] = useState(false);
 
@@ -47,6 +53,10 @@ export default function Header({ usuario, onSalida }: HeaderProps) {
     setCerrandoSesion(true);
 
     try {
+      if (!(await resolverSalida(usuario.id))) {
+        setCerrandoSesion(false);
+        return;
+      }
       // Mostramos la carga y continuamos con la petición.
       void alertaLogout.fire({
         titleText: "Cerrando sesión…",
@@ -128,9 +138,11 @@ export default function Header({ usuario, onSalida }: HeaderProps) {
         />
 
         <input
-          type="text"
-          aria-label="Buscar"
-          placeholder="Buscar…"
+          key={buscarModelos ? "modelos" : "general"}
+          type={buscarModelos ? "search" : "text"}
+          aria-label={buscarModelos ? "Buscar modelos" : "Buscar"}
+          placeholder={buscarModelos ? "Buscar modelos…" : "Buscar…"}
+          onChange={(e) => buscarModelos?.(e.target.value)}
           className="h-11 w-full rounded-full border border-slate-200/70 bg-white pl-11 pr-3 text-sm shadow-xs outline-none transition-shadow focus:ring-2 focus:ring-blue-200"
         />
       </div>

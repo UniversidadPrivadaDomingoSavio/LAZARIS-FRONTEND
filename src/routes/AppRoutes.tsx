@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { lazy, Suspense, useEffect, useState } from "react";
 import { Navigate, Route, Routes } from "react-router";
 import { consultarSesion } from "../auth/sesion";
 import type { Usuario } from "../auth/sesion";
@@ -18,6 +18,11 @@ import ConfigurarCuestionario from "../pages/plantillas/ConfigurarCuestionario";
 
 import ListasCotejo from "../pages/plantillas/ListasCotejo";
 import ConfigurarListaCotejo from "../pages/plantillas/ConfigurarListaCotejo";
+
+const Modelos = lazy(() => import("../pages/modelos/Modelos"));
+const ConfigurarModelo = lazy(
+  () => import("../pages/modelos/ConfigurarModelo"),
+);
 
 type EstadoSesion =
   | { fase: "cargando" }
@@ -133,6 +138,26 @@ export default function AppRoutes() {
           )
         }
       >
+        <Route
+          path="/modelos"
+          element={
+            usuario && (
+              <Suspense fallback={<p role="status">Cargando modelos…</p>}>
+                <Modelos usuario={usuario} />
+              </Suspense>
+            )
+          }
+        />
+        <Route
+          path="/modelos/:id"
+          element={
+            usuario && (
+              <Suspense fallback={<p role="status">Cargando modelo…</p>}>
+                <ConfigurarModelo usuario={usuario} />
+              </Suspense>
+            )
+          }
+        />
         <Route
           path="/inicio"
           element={usuario && <Inicio usuario={usuario} />}

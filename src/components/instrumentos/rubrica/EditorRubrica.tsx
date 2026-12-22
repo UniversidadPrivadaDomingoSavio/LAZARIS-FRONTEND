@@ -29,6 +29,7 @@ interface Props {
   idRubrica?: number; // rubrica_plantilla.id; el editor no depende de la URL.
   servicio?: ServicioRubrica;
   puedeCambiarVisibilidad?: boolean;
+  enModelo?: boolean;
   onGuardado?: (rubrica: Rubrica) => void;
   onCancelar?: () => void;
 }
@@ -36,6 +37,7 @@ export default function EditorRubrica({
   idRubrica,
   servicio = servicioPlantillasRubrica,
   puedeCambiarVisibilidad = false,
+  enModelo = false,
   onGuardado,
   onCancelar,
 }: Props) {
@@ -226,7 +228,13 @@ export default function EditorRubrica({
     try {
       if (!(await revisar(version)) || vigente.current !== version) return;
       setGuardando(true);
-      mostrarEspera(esNueva ? "Agregando rúbrica…" : "Guardando cambios…");
+      mostrarEspera(
+        enModelo
+          ? "Aplicando cambios…"
+          : esNueva
+            ? "Agregando rúbrica…"
+            : "Guardando cambios…",
+      );
       const datos = datosGuardar(
         nombre,
         niveles,
@@ -241,7 +249,11 @@ export default function EditorRubrica({
       aplicar(guardada);
       await alerta.fire({
         icon: "success",
-        titleText: esNueva ? "Rúbrica agregada" : "Cambios guardados",
+        titleText: enModelo
+          ? "Instrumento aplicado al modelo"
+          : esNueva
+            ? "Rúbrica agregada"
+            : "Cambios guardados",
         timer: 1200,
         showConfirmButton: false,
       });
@@ -277,11 +289,13 @@ export default function EditorRubrica({
         }}
       />
     );
-  const titulo = soloLectura
-    ? "Consultar Rúbrica"
-    : idActual === undefined
-      ? "Agregar Rúbrica"
-      : "Editar Rúbrica";
+  const titulo = enModelo
+    ? "Configurar Rúbrica"
+    : soloLectura
+      ? "Consultar Rúbrica"
+      : idActual === undefined
+        ? "Agregar Rúbrica"
+        : "Editar Rúbrica";
   return (
     <PanelContenido
       titulo={titulo}
@@ -384,9 +398,11 @@ export default function EditorRubrica({
                 )}{" "}
                 {guardando
                   ? "Guardando…"
-                  : idActual === undefined
-                    ? "Agregar"
-                    : "Guardar cambios"}
+                  : enModelo
+                    ? "Aplicar al modelo"
+                    : idActual === undefined
+                      ? "Agregar"
+                      : "Guardar cambios"}
               </button>
             </div>
           )}

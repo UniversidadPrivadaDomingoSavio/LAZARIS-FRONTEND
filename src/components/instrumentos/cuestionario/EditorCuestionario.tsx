@@ -29,6 +29,7 @@ interface Props {
   idCuestionario?: number;
   servicio?: ServicioCuestionario;
   puedeCambiarVisibilidad?: boolean;
+  enModelo?: boolean;
   onGuardado?: (cuestionario: Cuestionario) => void;
   onCancelar?: () => void;
 }
@@ -36,6 +37,7 @@ export default function EditorCuestionario({
   idCuestionario,
   servicio = servicioPlantillasCuestionario,
   puedeCambiarVisibilidad = false,
+  enModelo = false,
   onGuardado,
   onCancelar,
 }: Props) {
@@ -229,7 +231,13 @@ export default function EditorCuestionario({
     try {
       if (!(await revisar(version)) || vigente.current !== version) return;
       setGuardando(true);
-      mostrarEspera(nueva ? "Agregando cuestionario…" : "Guardando cambios…");
+      mostrarEspera(
+        enModelo
+          ? "Aplicando cambios…"
+          : nueva
+            ? "Agregando cuestionario…"
+            : "Guardando cambios…",
+      );
       const payload = datosGuardar(datos, puedeCambiarVisibilidad);
       const c =
         idActual === undefined
@@ -239,7 +247,11 @@ export default function EditorCuestionario({
       aplicar(c);
       await alerta.fire({
         icon: "success",
-        titleText: nueva ? "Cuestionario agregado" : "Cambios guardados",
+        titleText: enModelo
+          ? "Instrumento aplicado al modelo"
+          : nueva
+            ? "Cuestionario agregado"
+            : "Cambios guardados",
         timer: 1200,
         showConfirmButton: false,
       });
@@ -463,9 +475,11 @@ export default function EditorCuestionario({
                   ) : (
                     <Save aria-hidden="true" />
                   )}
-                  {idActual === undefined
-                    ? "Agregar cuestionario"
-                    : "Guardar cambios"}
+                  {enModelo
+                    ? "Aplicar al modelo"
+                    : idActual === undefined
+                      ? "Agregar cuestionario"
+                      : "Guardar cambios"}
                 </button>
               )}
             </footer>

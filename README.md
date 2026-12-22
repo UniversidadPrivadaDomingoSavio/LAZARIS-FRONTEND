@@ -1,13 +1,7 @@
 # LAZARIS · Frontend
 
-Incluye inicio de sesión, layout y plantillas de escala simple.
+Usa Node.js 24. Conserva tu archivo `.env` o copia `.env.example` como `.env` y comprueba que `VITE_API_URL` apunte a la dirección del backend.
 
-Para actualizar la entrega anterior, copia el contenido de esta carpeta sobre tu frontend y conserva tu `.env`. Luego inicia con `npm run dev`. No hace falta repetir los scripts SQL.
+Ejecuta `npm ci` y luego `npm run dev`. Para verificar TypeScript y generar la compilación de producción ejecuta `npm run build`.
 
-Para una instalación nueva: configura `.env` a partir de `.env.example`, ejecuta `npm install` y después `npm run dev`.
-
-Compilar: `npm run build`.
-
-La base visual reutilizable es `src/components/ui/PanelContenido.tsx`: cabecera azul, título, flecha opcional de regreso y cuerpo del módulo. Los avisos compartidos están en `src/components/ui/alertas.ts`.
-
-La guía conjunta `LEEME_ESCALA_SIMPLE.md` explica la instalación completa, permisos, archivos y reutilización del editor.
+Inicia sesión y abre **Modelos de evaluación → Modelos**. Consulta la [guía de modelos](../LEEME_MODELOS.md) para conocer las migraciones necesarias, los editores y el guardado de borradores.

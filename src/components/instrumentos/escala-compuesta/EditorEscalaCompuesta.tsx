@@ -32,6 +32,7 @@ interface Props {
   idEscala?: number;
   servicio?: ServicioEscalaCompuesta;
   puedeCambiarVisibilidad?: boolean;
+  enModelo?: boolean;
   onGuardado?: (escala: EscalaCompuesta) => void;
   onCancelar?: () => void;
 }
@@ -40,6 +41,7 @@ export default function EditorEscalaCompuesta({
   idEscala,
   servicio = servicioPlantillasEscalaCompuesta,
   puedeCambiarVisibilidad = false,
+  enModelo = false,
   onGuardado,
   onCancelar,
 }: Props) {
@@ -227,7 +229,13 @@ export default function EditorEscalaCompuesta({
       }
 
       setGuardando(true);
-      mostrarEspera(esNueva ? "Agregando escala…" : "Guardando cambios…");
+      mostrarEspera(
+        enModelo
+          ? "Aplicando cambios…"
+          : esNueva
+            ? "Agregando escala…"
+            : "Guardando cambios…",
+      );
       const datos = {
         nombre: nombre.trim(),
         items: items.map((item) => ({
@@ -255,7 +263,11 @@ export default function EditorEscalaCompuesta({
       setVisible(escala.es_visible);
       await alerta.fire({
         icon: "success",
-        titleText: esNueva ? "Escala agregada" : "Cambios guardados",
+        titleText: enModelo
+          ? "Instrumento aplicado al modelo"
+          : esNueva
+            ? "Escala agregada"
+            : "Cambios guardados",
         timer: 1200,
         showConfirmButton: false,
       });
@@ -291,11 +303,13 @@ export default function EditorEscalaCompuesta({
       />
     );
 
-  const titulo = soloLectura
-    ? "Consultar Escala Compuesta"
-    : idActual === undefined
-      ? "Agregar Escala Compuesta"
-      : "Editar Escala Compuesta";
+  const titulo = enModelo
+    ? "Configurar Escala Compuesta"
+    : soloLectura
+      ? "Consultar Escala Compuesta"
+      : idActual === undefined
+        ? "Agregar Escala Compuesta"
+        : "Editar Escala Compuesta";
 
   return (
     <PanelContenido
@@ -433,9 +447,11 @@ export default function EditorEscalaCompuesta({
                 )}
                 {guardando
                   ? "Guardando…"
-                  : idActual === undefined
-                    ? "Agregar"
-                    : "Guardar cambios"}
+                  : enModelo
+                    ? "Aplicar al modelo"
+                    : idActual === undefined
+                      ? "Agregar"
+                      : "Guardar cambios"}
               </button>
             </div>
           )}

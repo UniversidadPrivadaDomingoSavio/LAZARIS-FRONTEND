@@ -32,6 +32,7 @@ interface Props {
   idListaCotejo?: number;
   servicio?: ServicioListaCotejo;
   puedeCambiarVisibilidad?: boolean;
+  enModelo?: boolean;
   onGuardado?: (lista: ListaCotejo) => void;
   onCancelar?: () => void;
 }
@@ -39,6 +40,7 @@ export default function EditorListaCotejo({
   idListaCotejo,
   servicio = servicioPlantillasListaCotejo,
   puedeCambiarVisibilidad = false,
+  enModelo = false,
   onGuardado,
   onCancelar,
 }: Props) {
@@ -202,7 +204,11 @@ export default function EditorListaCotejo({
       if (!(await revisar(version)) || vigente.current !== version) return;
       setGuardando(true);
       mostrarEspera(
-        nueva ? "Agregando lista de cotejo…" : "Guardando cambios…",
+        enModelo
+          ? "Aplicando cambios…"
+          : nueva
+            ? "Agregando lista de cotejo…"
+            : "Guardando cambios…",
       );
       const datos = {
         nombre: nombre.trim(),
@@ -222,7 +228,11 @@ export default function EditorListaCotejo({
       aplicar(lista);
       await alerta.fire({
         icon: "success",
-        titleText: nueva ? "Lista de cotejo agregada" : "Cambios guardados",
+        titleText: enModelo
+          ? "Instrumento aplicado al modelo"
+          : nueva
+            ? "Lista de cotejo agregada"
+            : "Cambios guardados",
         timer: 1200,
         showConfirmButton: false,
       });
@@ -259,7 +269,7 @@ export default function EditorListaCotejo({
     );
   return (
     <PanelContenido
-      titulo={`${soloLectura ? "Consultar" : idActual === undefined ? "Agregar" : "Editar"} Lista de Cotejo`}
+      titulo={`${enModelo ? "Configurar" : soloLectura ? "Consultar" : idActual === undefined ? "Agregar" : "Editar"} Lista de Cotejo`}
       onVolver={onCancelar ? () => void volver() : undefined}
       volverDeshabilitado={guardando}
     >
@@ -422,9 +432,11 @@ export default function EditorListaCotejo({
                 )}
                 {guardando
                   ? "Guardando…"
-                  : idActual === undefined
-                    ? "Agregar"
-                    : "Guardar cambios"}
+                  : enModelo
+                    ? "Aplicar al modelo"
+                    : idActual === undefined
+                      ? "Agregar"
+                      : "Guardar cambios"}
               </button>
             </div>
           )}
